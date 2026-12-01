@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+ --bg:oklch(97.68% .0126 86.83); --fg:oklch(32.12% .0572 51.46); --heading:oklch(43.68% .0883 55.53);
+ --cognac:oklch(53.76% .1082 57.70); --olive:oklch(56.57% .0433 133.50); --gold:oklch(73.08% .1154 85.19);
+ --muted:oklch(94.15% .0172 84.59); --mutedfg:oklch(50.91% .0337 63.60); --border:oklch(86.75% .0243 79.73);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-variant-numeric:lining-nums}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#s{position:relative;width:1080px;height:1920px;font-family:Inter,sans-serif}
+.bg #s{background:radial-gradient(120% 70% at 50% 40%, oklch(40% .07 52), var(--fg) 70%)}
+.abs{position:absolute}
+.fgonly{display:none} .fg .fgonly{display:block} .fg .bgonly{display:none}
+#girl{left:-60px;top:-30px;width:1200px}
+#eb{top:236px;width:100%;text-align:center;font-size:26px;font-weight:600;letter-spacing:.3em;color:var(--gold)}
+#title{top:270px;width:100%;text-align:center;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:104px;line-height:1.0;color:var(--bg)}
+#title em{font-style:italic;color:var(--gold)}
+#frame{left:272px;top:497px;width:536px;height:909px;border-radius:30px;background:var(--bg);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+#badge{left:742px;top:452px;width:200px;height:200px;border-radius:50%;background:var(--gold);color:var(--fg);transform:rotate(12deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+#badge b{font-family:'Cormorant Garamond',serif;font-size:46px;line-height:1;font-weight:600}
+#badge span{font-size:21px;font-weight:600;letter-spacing:.12em;margin-top:6px}
+.tape{width:150px;height:44px;background:oklch(94% .02 85 / .75);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#t1{left:222px;top:478px;transform:rotate(-28deg)}
+#nut{left:150px;top:1250px;width:190px;transform:rotate(-14deg);filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
+#cta{top:1440px;width:100%;text-align:center;color:var(--bg)}
+#cta .q{font-family:Caveat,cursive;font-size:64px;font-weight:600;color:var(--gold);line-height:1}
+#cta .t{font-size:32px;line-height:1.35;margin-top:10px;opacity:.95}
+#cta .pill{display:inline-block;margin-top:18px;background:var(--bg);color:var(--fg);font-size:34px;font-weight:700;padding:14px 34px;border-radius:999px}
+#cta .pill i{font-style:normal;color:var(--cognac)}
+#bio{top:1700px;width:100%;text-align:center;color:var(--border);font-size:26px;letter-spacing:.04em}
+.st{position:absolute;color:var(--gold);font-size:30px;opacity:.8}
+</style></head><body>
+<div id="s">
+ <img id="girl" class="abs bgonly" src="a/girlande.png">
+ <div id="eb" class="abs bgonly">HAZELS ADVENTSKALENDER</div>
+ <div id="title" class="abs bgonly"></div>
+ <div id="frame" class="abs bgonly"></div>
+ <div id="cta" class="abs bgonly"></div>
+ <div id="bio" class="abs bgonly"></div>
+ <div class="st bgonly" style="left:90px;top:620px">✦</div>
+ <div class="st bgonly" style="left:940px;top:900px;font-size:40px">✦</div>
+ <div class="st bgonly" style="left:120px;top:1000px;font-size:22px">✦</div>
+ <div class="st bgonly" style="left:900px;top:1250px;font-size:26px">✦</div>
+ <div id="t1" class="abs tape fgonly"></div>
+ <div id="badge" class="abs fgonly"><b>20 Uhr</b><span>LIVE GEZOGEN</span></div>
+ <img id="nut" class="abs fgonly" src="a/nuss.png">
+</div>
+<script>
+const S=window.S||{day:1,layer:'bg'};
+document.body.className=S.layer;
+const d=Number(S.day);
+document.getElementById('title').innerHTML = d===24 ? 'Das große <em>Finale</em><br>Türchen 24' : 'Türchen '+d+'<br>ist <em>gezogen!</em>';
+document.getElementById('cta').innerHTML = d===24
+ ? '<div class="q">Danke fürs Mitraten!</div><div class="t">Frohe Weihnachten an alle Praxisteams.<br>Und 2027 geht’s weiter mit unseren Kursen:</div><div class="pill">dentalleitwerk.de/<i>kurswerk</i></div>'
+ : '<div class="q">Du bist noch nicht dabei?</div><div class="t">Jeden Tag eine Frage, jeden Abend ein Gewinn.<br>Einsteigen geht bis Heiligabend, kostenlos:</div><div class="pill">adventskalender.<i>dentalleitwerk</i>.de</div>';
+document.getElementById('bio').textContent = d===24 ? 'Link in der Bio' : 'Link in der Bio  ·  Neu: Kursprogramm 2027';
+window.ready=document.fonts.ready.then(()=>true);
+</script></body></html>

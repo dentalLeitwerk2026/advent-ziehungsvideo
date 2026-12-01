@@ -76,6 +76,8 @@ jobs:
           node render.js "$(jq -nc --arg d "$P_DAY" --arg t "$P_TICKET" --arg s "$P_STUFE" --arg a "$P_ANTWORTEN" \
             '{day:($d|tonumber), ticket:$t, stufe:$s, antworten:($a|tonumber? // 0)}')" "docs/$FILE"
           echo "file=$FILE" >> "$GITHUB_OUTPUT"
+          # Story-Fassung (gestalteter Rahmen) – gleicher Name mit story- statt tuer-
+          node story.js "$P_DAY" "docs/$FILE" "docs/videos/story-${DAY}-${GITHUB_RUN_ID}.mp4" || echo "Story-Video fehlgeschlagen (Reel läuft trotzdem)"
 
       - name: Video veröffentlichen (GitHub Pages)
         run: |
