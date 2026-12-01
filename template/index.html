@@ -65,12 +65,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
 <script>
 // Eingabe: window.P = {day, ticket, stufe, antworten}
 const PREISE={
- P1:{label:'HEILIGABEND · PLATZ 1',title:'Platz 1 · Heiligabend',text:'1× Webinar-Ticket nach Wahl kostenlos + Hazels Jahresstart-Paket für die Praxis + 60 Min. Umsetzungs-Sprechstunde mit Denise Hoffmann.'},
- P2:{label:'PLATZ 2 · DEIN GEWINN',title:'Webinar & Hazels Jahresstart-Paket',text:'1× Webinar-Ticket nach Wahl kostenlos (für eine Person) + Hazels Jahresstart-Paket für die Praxis.'},
- P3:{label:'PLATZ 3 · DEIN GEWINN',title:'50 % oder gratis + Hazels Jahresstart-Paket',text:'50 % auf 1× Webinar-Ticket ODER 1× Webinar-Aufzeichnung gratis (nach Wahl) + Hazels Jahresstart-Paket für die Praxis.'},
- P4:{label:'PLATZ 4 · DEIN GEWINN',title:'50 % oder gratis',text:'50 % auf 1× Webinar-Ticket ODER 1× Webinar-Aufzeichnung gratis (nach Wahl).'},
- P5:{label:'PLATZ 5 · DEIN GEWINN',title:'30 % für dich',text:'30 % auf 1× Webinar-Ticket oder 1× Webinar-Aufzeichnung (nach Wahl).'},
- P6:{label:'PLATZ 6 · DEIN GEWINN',title:'20 % für dich',text:'20 % auf 1× Webinar-Ticket oder 1× Webinar-Aufzeichnung (nach Wahl).'},
+ P1:{label:'HEILIGABEND · HAUPTGEWINN',title:'Hauptgewinn · Heiligabend',text:'1× Webinar-Ticket nach Wahl kostenlos + Hazels Jahresstart-Paket für die Praxis + 60 Min. Umsetzungs-Sprechstunde mit Denise Hoffmann.'},
+ P2:{label:'DEIN GEWINN DES TAGES',title:'Webinar & Hazels Jahresstart-Paket',text:'1× Webinar-Ticket nach Wahl kostenlos (für eine Person) + Hazels Jahresstart-Paket für die Praxis.'},
+ P3:{label:'DEIN GEWINN DES TAGES',title:'50 % oder gratis + Hazels Jahresstart-Paket',text:'50 % auf 1× Webinar-Ticket ODER 1× Webinar-Aufzeichnung gratis (nach Wahl) + Hazels Jahresstart-Paket für die Praxis.'},
+ P4:{label:'DEIN GEWINN DES TAGES',title:'50 % oder gratis',text:'50 % auf 1× Webinar-Ticket ODER 1× Webinar-Aufzeichnung gratis (nach Wahl).'},
+ P5:{label:'DEIN GEWINN DES TAGES',title:'30 % für dich',text:'30 % auf 1× Webinar-Ticket oder 1× Webinar-Aufzeichnung (nach Wahl).'},
+ P6:{label:'DEIN GEWINN DES TAGES',title:'20 % für dich',text:'20 % auf 1× Webinar-Ticket oder 1× Webinar-Aufzeichnung (nach Wahl).'},
 };
 const P=window.P||{day:3,ticket:'NUSS-05661',stufe:'P5',antworten:127};
 const pr=PREISE[P.stufe]; if(!pr) throw new Error('Unbekannte Preisstufe '+P.stufe);
@@ -80,7 +80,7 @@ const $=id=>document.getElementById(id);
 $('eb').textContent=`TÜRCHEN ${P.day} · ZIEHUNG 20 UHR`;
 $('platz').textContent=pr.label; $('ptitle').textContent=pr.title; $('ptext').textContent=pr.text;
 const n=Number(P.antworten)||0;
-$('cap').innerHTML=(n>=20?`${n.toLocaleString('de-DE')} haben heute mitgeraten · `:'')+'gezogen per Zufallsgenerator';
+$('cap').innerHTML='gezogen per Zufallsgenerator';
 $('ctap').innerHTML='Schau in dein Postfach: Hol deinen Gewinn<br>'+(P.day>=21?'bis zum 3. Januar':'innerhalb von 72 Stunden')+' über den Link<br>in unserer Mail ab.';
 LOS.forEach((_,i)=>{const d=document.createElement('div');d.className='c';d.id='c'+i;d.innerHTML='<b>0</b>';$('circles').appendChild(d)});
 // Karte einpassen: muss oberhalb der Welle enden
