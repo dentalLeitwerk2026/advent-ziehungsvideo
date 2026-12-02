@@ -1,0 +1,53 @@
+name: Ziehungsvideo-Wächter
+
+# Absicherung: Startet GitHub nach dem Auftrag von Make keinen Videolauf (z. B. weil GitHub
+# den Push verspätet oder gar nicht verarbeitet), stößt dieser Wächter den Videolauf selbst an.
+# Läuft im Dezember nach der Ziehung (20:00 Uhr Berlin = 19:00 UTC) mehrfach.
+# Doppelte Posts sind ausgeschlossen: Make postet nur, wenn der Tag noch nicht "gepostet" ist.
+on:
+  schedule:
+    - cron: '7,17,27,41 19 1-24 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Auftrag von heute suchen und bei Bedarf Videolauf starten
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          HEUTE=$(TZ=Europe/Berlin date +%Y%m%d)
+          F=$(ls auftraege/tuer-*-"$HEUTE"-*.json 2>/dev/null | sort | tail -1)
+          if [ -z "$F" ]; then echo "Kein Auftrag von heute – nichts zu tun."; exit 0; fi
+          DAY=$(jq -r '.day' "$F"); DD=$(printf '%02d' "$DAY")
+          echo "Auftrag: $F (Türchen $DAY)"
+
+          if ls docs/videos/tuer-"$DD"-*.mp4 >/dev/null 2>&1; then
+            echo "Video für Türchen $DAY ist schon da – alles gut."; exit 0
+          fi
+
+          SEIT=$(TZ=Europe/Berlin date -d 'today 00:00' -u +%Y-%m-%dT%H:%M:%SZ)
+          LAEUFT=$(gh api "repos/$REPO/actions/workflows/ziehungsvideo.yml/runs?created=>=$SEIT&per_page=20" \
+            --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          if [ "$LAEUFT" -gt 0 ]; then echo "Videolauf läuft bereits – warten."; exit 0; fi
+
+          NACHSTARTS=$(gh api "repos/$REPO/actions/workflows/ziehungsvideo.yml/runs?created=>=$SEIT&event=workflow_dispatch&per_page=20" \
+            --jq '.workflow_runs | length')
+          if [ "$NACHSTARTS" -ge 2 ]; then echo "Schon 2 Nachstarts heute – keine weiteren Versuche."; exit 1; fi
+
+          echo "Kein Video und kein Lauf – starte Videolauf für Türchen $DAY nach."
+          gh api -X POST "repos/$REPO/actions/workflows/ziehungsvideo.yml/dispatches" -f ref=main \
+            -f "inputs[day]=$DAY" \
+            -f "inputs[ticket]=$(jq -r '.ticket' "$F")" \
+            -f "inputs[stufe]=$(jq -r '.stufe' "$F")" \
+            -f "inputs[antworten]=$(jq -r '.antworten // 0' "$F")" \
+            -f "inputs[melden]=ja"
